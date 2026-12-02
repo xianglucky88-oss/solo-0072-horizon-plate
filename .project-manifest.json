@@ -1,0 +1,205 @@
+{
+  "name": "solo-0072-horizon-plate",
+  "product_title": "穹顶取景台",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "projection/anchors.js",
+      "path": "projection/anchors.js",
+      "symbols": [
+        "anchorPair"
+      ]
+    },
+    {
+      "id": "projection/level.js",
+      "path": "projection/level.js",
+      "symbols": [
+        "levelUp"
+      ]
+    },
+    {
+      "id": "projection/world-frame.js",
+      "path": "projection/world-frame.js",
+      "symbols": [
+        "worldFrame"
+      ]
+    },
+    {
+      "id": "projection/plan.js",
+      "path": "projection/plan.js",
+      "symbols": [
+        "createPlan"
+      ]
+    },
+    {
+      "id": "projection/camera.js",
+      "path": "projection/camera.js",
+      "symbols": [
+        "camera"
+      ]
+    },
+    {
+      "id": "projection/lookup.js",
+      "path": "projection/lookup.js",
+      "symbols": [
+        "lookup"
+      ]
+    },
+    {
+      "id": "projection/project.js",
+      "path": "projection/project.js",
+      "symbols": [
+        "project"
+      ]
+    },
+    {
+      "id": "projection/sphere.js",
+      "path": "projection/sphere.js",
+      "symbols": [
+        "toUV"
+      ]
+    },
+    {
+      "id": "projection/grid-index.js",
+      "path": "projection/grid-index.js",
+      "symbols": [
+        "indexOf"
+      ]
+    },
+    {
+      "id": "projection/bilinear.js",
+      "path": "projection/bilinear.js",
+      "symbols": [
+        "bilinear"
+      ]
+    },
+    {
+      "id": "projection/describe.js",
+      "path": "projection/describe.js",
+      "symbols": [
+        "describe"
+      ]
+    },
+    {
+      "id": "projection/view-ray.js",
+      "path": "projection/view-ray.js",
+      "symbols": [
+        "viewRay"
+      ]
+    },
+    {
+      "id": "projection/export-plan.js",
+      "path": "projection/export-plan.js",
+      "symbols": [
+        "exportPlan"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "level",
+      "name": "校平全景",
+      "entry": "浏览器中的「校平全景」流程",
+      "success": "从两个有效标记建立正向的球面基准",
+      "failure": "近重合或近反向的标记无法定平面",
+      "verification": "node tools/preview-check.js level",
+      "steps": [
+        "projection/anchors.js (anchorPair)",
+        "projection/level.js (levelUp)",
+        "projection/world-frame.js (worldFrame)"
+      ],
+      "module_ids": [
+        "projection/anchors.js",
+        "projection/level.js",
+        "projection/world-frame.js"
+      ]
+    },
+    {
+      "id": "reproject",
+      "name": "生成透视切图",
+      "entry": "浏览器中的「生成透视切图」流程",
+      "success": "为每个目标像素得出球面方向并选取颜色",
+      "failure": "超范围输出规格无法建立计划",
+      "verification": "node tools/preview-check.js reproject",
+      "steps": [
+        "projection/plan.js (createPlan)",
+        "projection/camera.js (camera)",
+        "projection/lookup.js (lookup)",
+        "projection/project.js (project)"
+      ],
+      "module_ids": [
+        "projection/plan.js",
+        "projection/camera.js",
+        "projection/lookup.js",
+        "projection/project.js"
+      ]
+    },
+    {
+      "id": "seam",
+      "name": "对连续纹素采样",
+      "entry": "浏览器中的「对连续纹素采样」流程",
+      "success": "经度周期索引后以透明度参与插值",
+      "failure": "把接缝钳住会丢掉另一侧纹素",
+      "verification": "node tools/preview-check.js seam",
+      "steps": [
+        "projection/sphere.js (toUV)",
+        "projection/grid-index.js (indexOf)",
+        "projection/bilinear.js (bilinear)"
+      ],
+      "module_ids": [
+        "projection/sphere.js",
+        "projection/grid-index.js",
+        "projection/bilinear.js"
+      ]
+    },
+    {
+      "id": "probe",
+      "name": "找出目标像素来源",
+      "entry": "浏览器中的「找出目标像素来源」流程",
+      "success": "用和实际成像一致的射线推算源行列与角度",
+      "failure": "不使用取景基准会得到错误坐标",
+      "verification": "node tools/preview-check.js probe",
+      "steps": [
+        "projection/describe.js (describe)",
+        "projection/lookup.js (lookup)",
+        "projection/view-ray.js (viewRay)",
+        "projection/sphere.js (toUV)"
+      ],
+      "module_ids": [
+        "projection/describe.js",
+        "projection/lookup.js",
+        "projection/view-ray.js",
+        "projection/sphere.js"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "冻结取景记录",
+      "entry": "浏览器中的「冻结取景记录」流程",
+      "success": "输出当次画幅、标定点与采样方案",
+      "failure": "缺少任一取景条件会丢失复算依据",
+      "verification": "node tools/preview-check.js export",
+      "steps": [
+        "projection/camera.js (camera)",
+        "projection/level.js (levelUp)",
+        "projection/plan.js (createPlan)",
+        "projection/export-plan.js (exportPlan)"
+      ],
+      "module_ids": [
+        "projection/camera.js",
+        "projection/level.js",
+        "projection/plan.js",
+        "projection/export-plan.js"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "resource_lifecycle",
+      "lineage",
+      "policy_rules",
+      "export_freeze"
+    ]
+  }
+}
