@@ -103,11 +103,50 @@ button: disabled {
 .deliver {
   margin: .65rem 0;
 }
+.portrait {
+  border-top: 1px solid #54717d;
+  padding-top: 1rem;
+}
+.portrait-grid {
+  display: grid;
+  grid-template-columns: minmax(220px,1fr) 2fr;
+  gap: 1rem;
+  align-items: start;
+}
+.portrait-grid figure {
+  background:
+    repeating-conic-gradient(#2c4450 0% 25%, #223843 0% 50%) 50% / 22px 22px;
+}
+.portrait-grid textarea {
+  width: 100%;
+  min-height: 16rem;
+  font-family: ui-monospace,monospace;
+  font-size: .78rem;
+  background: #162934;
+  color: #d7e2e8;
+  box-sizing: border-box;
+}
+.portrait-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.portrait-actions .reopen {
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: .8rem;
+}
+.hint {
+  color: #b8c7cf;
+  font-size: .82rem;
+  line-height: 1.5;
+}
 @media(max-width:720px) {
   main {
     padding: .8rem;
   }
-  .views {
+  .views, .portrait-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -20,7 +20,28 @@
 <canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>
 <form id="settings">
 <h2>透视取景</h2><label>方位（度） <input name="yaw" type="number" value="18" min="-360" max="360" step=".1" required></label><label>俯仰（度） <input name="pitch" type="number" value="0" min="-89" max="89" step=".1" required></label><label>横向视角（度） <input name="fov" type="number" value="84" min="25" max="120" required></label><label>输出宽 × 高 <span><input name="width" type="number" value="640" min="32" max="1000" required> × <input name="height" type="number" value="360" min="32" max="1000" required></span></label><label>纹素采样 <select id="sampling"><option value="bilinear">线性</option><option value="nearest">最近点</option></select></label><button type="submit">更新切图</button><p id="status" role="status"></p></form></div>
-<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div></main>
+<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div></section>
+<section class="portrait">
+<h2>竖版重排（固定尺寸 · 透明留边 · 保护区视线约束）</h2>
+<div class="portrait-grid">
+<figure>
+<canvas id="portrait-canvas" aria-label="竖版成品预览"></canvas>
+<figcaption id="portrait-status" role="status"></figcaption>
+</figure>
+<form id="portrait-form">
+<label>任务/工艺单 JSON<textarea id="portrait-job" rows="14" spellcheck="false"></textarea></label>
+<div class="portrait-actions">
+<button type="button" id="portrait-run">求解并重排</button>
+<button type="button" id="portrait-reset">恢复示例</button>
+<button type="button" id="portrait-png">下载竖版 PNG</button>
+<button type="button" id="portrait-record">下载交接记录</button>
+<label class="reopen">重开记录<input type="file" id="portrait-reopen" accept="application/json"></label>
+</div>
+<p class="hint">点成品像素：落在透明留边只报“留边”不回查源图；落在内容区给出来源列行。排序依次为主点偏差、垂直视场接近度、光轴转动，再按工艺单顺序。</p>
+</form>
+</div>
+</section>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

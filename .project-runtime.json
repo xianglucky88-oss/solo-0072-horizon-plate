@@ -32,6 +32,26 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "portrait-solve",
+      "command": "node tools/portrait-check.js solve"
+    },
+    {
+      "workflow_id": "portrait-seam",
+      "command": "node tools/portrait-check.js seam"
+    },
+    {
+      "workflow_id": "portrait-render",
+      "command": "node tools/portrait-check.js render"
+    },
+    {
+      "workflow_id": "portrait-probe",
+      "command": "node tools/portrait-check.js probe"
+    },
+    {
+      "workflow_id": "portrait-record",
+      "command": "node tools/portrait-check.js record"
     }
   ]
 }

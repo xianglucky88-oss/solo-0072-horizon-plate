@@ -11,6 +11,7 @@ import {fraction} from './pointer.js';
 import {draw} from './output.js';
 import {deliver} from './download.js';
 import {calibration} from './calibration.js';
+import {portraitApp} from './portrait.js';
 const $=id=>document.getElementById(id);
 let source,mark,plan,load=0;
 function refresh(){overlay($('overlay'),mark.points,mark.up);}
@@ -45,3 +46,4 @@ $('output').onclick=e=>{
 $('png').onclick=()=>$('output').toBlob(blob=>{if(blob)deliver(blob,'horizon-view.png');});
 $('record').onclick=()=>deliver(new Blob([exportPlan(plan,source)],{type:'application/json'}),'horizon-view.json');
 replace(demo(),demoAnchors);
+portraitApp({$});
