@@ -93,6 +93,43 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "projection/evidence.js",
+      "path": "projection/evidence.js",
+      "symbols": [
+        "prepareEvidence",
+        "evaluateHorizon",
+        "evaluateVertical",
+        "angleBetweenRays"
+      ]
+    },
+    {
+      "id": "projection/consensus.js",
+      "path": "projection/consensus.js",
+      "symbols": [
+        "solveConsensus",
+        "normalizePolicy",
+        "DEFAULT_POLICY"
+      ]
+    },
+    {
+      "id": "projection/center.js",
+      "path": "projection/center.js",
+      "symbols": [
+        "planLevelingApply",
+        "planCenterRay",
+        "planCenterUV"
+      ]
+    },
+    {
+      "id": "projection/record.js",
+      "path": "projection/record.js",
+      "symbols": [
+        "buildViewRecord",
+        "parseViewRecord",
+        "exportPlan"
+      ]
     }
   ],
   "workflows": [
@@ -112,6 +149,26 @@
         "projection/anchors.js",
         "projection/level.js",
         "projection/world-frame.js"
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "多证据共识校平",
+      "entry": "浏览器中的「证据策略与校平判定」流程（tools/evidence-check.js）",
+      "success": "唯一最佳支持集合且可行朝上方向散布不超过可靠角差时，给出满足容差的朝上方向并采纳对应观察",
+      "failure": "并列集合、标记近重合、仅剩上下相反方向、散布超可靠角差或舍弃超上限时保留前次可信校平并列出待补证据",
+      "verification": "node tools/evidence-check.js",
+      "steps": [
+        "projection/evidence.js (prepareEvidence/evaluateVertical)",
+        "projection/consensus.js (solveConsensus)",
+        "projection/center.js (planLevelingApply)",
+        "projection/record.js (buildViewRecord/parseViewRecord)"
+      ],
+      "module_ids": [
+        "projection/evidence.js",
+        "projection/consensus.js",
+        "projection/center.js",
+        "projection/record.js"
       ]
     },
     {

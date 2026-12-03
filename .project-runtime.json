@@ -18,6 +18,14 @@
       "command": "node tools/preview-check.js level"
     },
     {
+      "workflow_id": "consensus",
+      "command": "node tools/preview-check.js consensus"
+    },
+    {
+      "workflow_id": "evidence",
+      "command": "node tools/evidence-check.js"
+    },
+    {
       "workflow_id": "reproject",
       "command": "node tools/preview-check.js reproject"
     },
