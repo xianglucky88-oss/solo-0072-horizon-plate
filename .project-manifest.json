@@ -93,6 +93,49 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "projection/mask-geometry.js",
+      "path": "projection/mask-geometry.js",
+      "symbols": [
+        "validateMaskGeometry",
+        "compileMask",
+        "rayIsMasked",
+        "arcIntersections"
+      ]
+    },
+    {
+      "id": "projection/mask-coverage.js",
+      "path": "projection/mask-coverage.js",
+      "symbols": [
+        "maskCoverage"
+      ]
+    },
+    {
+      "id": "projection/public-render.js",
+      "path": "projection/public-render.js",
+      "symbols": [
+        "classifyOutputPixel",
+        "projectPublic"
+      ]
+    },
+    {
+      "id": "projection/public-probe.js",
+      "path": "projection/public-probe.js",
+      "symbols": [
+        "publicDescribe",
+        "formatPublicProbe"
+      ]
+    },
+    {
+      "id": "projection/mask-record.js",
+      "path": "projection/mask-record.js",
+      "symbols": [
+        "normalizeMask",
+        "createPublicRecord",
+        "parsePublicRecord",
+        "verifyRecordSource"
+      ]
     }
   ],
   "workflows": [
@@ -190,6 +233,28 @@
         "projection/level.js",
         "projection/plan.js",
         "projection/export-plan.js"
+      ]
+    },
+    {
+      "id": "mask_handoff",
+      "name": "公开遮挡与交接记录",
+      "entry": "浏览器中的「公开遮挡边界」与「载入公开记录」流程",
+      "success": "球面短弧边界、带孔区域、遮盖纹素采样策略和冻结记录共同产出不可泄露的公开成片",
+      "failure": "源图不符、轮廓自交、短弧不确定或孔边擦到外圈时拒绝更新最后公开成片",
+      "verification": "node tools/preview-check.js mask",
+      "steps": [
+        "projection/mask-geometry.js (compileMask)",
+        "projection/mask-coverage.js (maskCoverage)",
+        "projection/public-render.js (projectPublic)",
+        "projection/public-probe.js (publicDescribe)",
+        "projection/mask-record.js (parsePublicRecord)"
+      ],
+      "module_ids": [
+        "projection/mask-geometry.js",
+        "projection/mask-coverage.js",
+        "projection/public-render.js",
+        "projection/public-probe.js",
+        "projection/mask-record.js"
       ]
     }
   ],

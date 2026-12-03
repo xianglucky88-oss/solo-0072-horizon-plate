@@ -13,8 +13,33 @@
 <h2>全景源图</h2>
 <div class="source">
 <canvas id="source" aria-label="全景源图"></canvas>
-<canvas id="overlay" aria-label="标记地平线"></canvas></div>
-<footer>在源图上点两处地平线完成标定。<button id="reset">清除标记</button></footer></section>
+<canvas id="overlay" aria-label="标记地平线或遮挡轮廓"></canvas></div>
+<footer>在源图上点两处地平线完成标定。<button id="reset">清除标记</button><span id="tool-hint">当前工具：校平点</span></footer></section>
+<section class="mask-panel" aria-labelledby="mask-title">
+<h2 id="mask-title">公开遮挡边界</h2>
+<div class="mask-toolbar">
+<div class="tool-group" role="group" aria-label="源图绘制工具">
+<button type="button" class="tool active" data-tool="calibrate">校平点</button>
+<button type="button" class="tool" data-tool="outer">画外圈</button>
+<button type="button" class="tool" data-tool="hole">画孔</button>
+<button type="button" class="tool" data-tool="confirm">遮区确认点</button>
+</div>
+<label class="color-field">遮挡色 <input id="mask-color" type="color" value="#ff00ff"></label>
+<button type="button" id="mask-close">闭合当前轮廓</button>
+<button type="button" id="mask-undo">撤销一点</button>
+<button type="button" id="mask-clear">清除轮廓</button>
+</div>
+<div class="mask-toolbar">
+<div class="mode-toggle" role="group" aria-label="预览模式">
+<button type="button" id="mode-internal" class="active">内部预览</button>
+<button type="button" id="mode-public">公开成片</button>
+</div>
+<button type="button" id="public-record">下载公开记录</button>
+<label class="file-button">载入公开记录 <input id="record-file" type="file" accept="application/json,.json"></label>
+<button type="button" id="record-close" hidden>退出记录</button>
+<p id="mask-status" class="mask-status" role="status">轮廓边按球面短弧理解；可画跨经缝、围住一极的外圈和跨缝孔。确认点必须在遮区一侧。</p>
+</div>
+</section>
 <div class="views">
 <figure>
 <canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>

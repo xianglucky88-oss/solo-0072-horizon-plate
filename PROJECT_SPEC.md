@@ -13,5 +13,6 @@
 | 对连续纹素采样 | 经度周期索引后以透明度参与插值 | 把接缝钳住会丢掉另一侧纹素 | `node tools/preview-check.js seam` |
 | 找出目标像素来源 | 用和实际成像一致的射线推算源行列与角度 | 不使用取景基准会得到错误坐标 | `node tools/preview-check.js probe` |
 | 冻结取景记录 | 输出当次画幅、标定点与采样方案 | 缺少任一取景条件会丢失复算依据 | `node tools/preview-check.js export` |
+| 公开遮挡交接 | 按球面短弧处理跨缝/围极外圈与跨缝孔，确认点锁定遮区侧；采样足迹触及遮盖纹素即输出遮挡色 | 源图不符、轮廓自交、短弧不确定或孔边擦外圈时不得更新最后公开成片 | `node tools/preview-check.js mask` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部操作（含公开遮挡交接）。数据合同和显示限制见 `README.md`。
