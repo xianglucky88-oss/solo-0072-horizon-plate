@@ -9,7 +9,7 @@ async function syntax(directory) {
     else if(entry.name.endsWith('.js')) execFileSync(process.execPath,['--check',path],{stdio:'inherit'});
   }
 }
-for(const directory of ['projection','web','server'])await syntax(directory);
+for(const directory of ['projection','web','server','tools'])await syntax(directory);
 await mkdir('dist',{recursive:true});
 for(const asset of assets)await cp(asset,`dist/${asset}`,{recursive:true});
 console.log('已构建 dist/');

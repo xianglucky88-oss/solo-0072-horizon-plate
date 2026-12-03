@@ -8,19 +8,20 @@
 <body>
 <main>
 <header>
-<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例</button></header>
+<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例</button><label>导入记录 <input type="file" id="record-file" accept="application/json,.json"></label></header>
 <section>
 <h2>全景源图</h2>
 <div class="source">
 <canvas id="source" aria-label="全景源图"></canvas>
-<canvas id="overlay" aria-label="标记地平线"></canvas></div>
-<footer>在源图上点两处地平线完成标定。<button id="reset">清除标记</button></footer></section>
+<canvas id="overlay" aria-label="标记地平线与取景覆盖"></canvas></div>
+<footer>前两次点击用于两处地平线标定，之后在源图上点成片内的位置放置地标。绿线是当前透视画幅在源图上的实际覆盖边线，跨接缝处会断开。<button id="reset">重设标定</button></footer></section>
 <div class="views">
 <figure>
-<canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>
+<div class="shot"><canvas id="output" aria-label="透视切图"></canvas><canvas id="marks" aria-label="成片地标"></canvas></div><figcaption id="probe" role="status"></figcaption>
+<ol id="gate" class="gate" aria-label="地标"></ol></figure>
 <form id="settings">
 <h2>透视取景</h2><label>方位（度） <input name="yaw" type="number" value="18" min="-360" max="360" step=".1" required></label><label>俯仰（度） <input name="pitch" type="number" value="0" min="-89" max="89" step=".1" required></label><label>横向视角（度） <input name="fov" type="number" value="84" min="25" max="120" required></label><label>输出宽 × 高 <span><input name="width" type="number" value="640" min="32" max="1000" required> × <input name="height" type="number" value="360" min="32" max="1000" required></span></label><label>纹素采样 <select id="sampling"><option value="bilinear">线性</option><option value="nearest">最近点</option></select></label><button type="submit">更新切图</button><p id="status" role="status"></p></form></div>
-<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div></main>
+<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载取景记录</button></div></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

@@ -93,6 +93,42 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "projection/frame.js",
+      "path": "projection/frame.js",
+      "symbols": [
+        "locate",
+        "inside",
+        "borderMargin",
+        "landing",
+        "normalized"
+      ]
+    },
+    {
+      "id": "projection/footprint.js",
+      "path": "projection/footprint.js",
+      "symbols": [
+        "footprint"
+      ]
+    },
+    {
+      "id": "projection/landmarks.js",
+      "path": "projection/landmarks.js",
+      "symbols": [
+        "addMark",
+        "removeMark",
+        "resolve",
+        "handoff",
+        "order"
+      ]
+    },
+    {
+      "id": "projection/read-plan.js",
+      "path": "projection/read-plan.js",
+      "symbols": [
+        "readPlan"
+      ]
     }
   ],
   "workflows": [
@@ -191,6 +227,56 @@
         "projection/plan.js",
         "projection/export-plan.js"
       ]
+    },
+    {
+      "id": "cover",
+      "name": "标出画面覆盖",
+      "entry": "浏览器中的源图覆盖边线",
+      "success": "透视画幅四边映射回源图并按接缝断开",
+      "failure": "横连整张源图或偏离实际画面",
+      "verification": "node tools/footprint-check.js",
+      "steps": [
+        "projection/footprint.js (footprint)",
+        "projection/lookup.js (lookup)"
+      ],
+      "module_ids": [
+        "projection/footprint.js",
+        "projection/lookup.js"
+      ]
+    },
+    {
+      "id": "place",
+      "name": "放置与落点",
+      "entry": "浏览器中的源图取景覆盖与成片地标列表",
+      "success": "源图地标按实际成像反投到成片，边线算画内",
+      "failure": "镜头背后与画外分开报出",
+      "verification": "node tools/preview-check.js boundary",
+      "steps": [
+        "projection/frame.js (locate)",
+        "projection/landmarks.js (addMark, resolve)"
+      ],
+      "module_ids": [
+        "projection/frame.js",
+        "projection/landmarks.js"
+      ]
+    },
+    {
+      "id": "reopen",
+      "name": "重开取景记录",
+      "entry": "浏览器中的「导入记录」",
+      "success": "恢复画幅、校平与地标编号，可继续改画幅",
+      "failure": "落点与批准取景矛盾时点名编号并保留现状",
+      "verification": "node tools/preview-check.js reopen",
+      "steps": [
+        "projection/read-plan.js (readPlan)",
+        "projection/frame.js (locate)",
+        "projection/landmarks.js (resolve)"
+      ],
+      "module_ids": [
+        "projection/read-plan.js",
+        "projection/frame.js",
+        "projection/landmarks.js"
+      ]
     }
   ],
   "complexity": {
@@ -199,7 +285,8 @@
       "resource_lifecycle",
       "lineage",
       "policy_rules",
-      "export_freeze"
+      "export_freeze",
+      "seam_continuity"
     ]
   }
 }

@@ -111,3 +111,34 @@ button: disabled {
     grid-template-columns: 1fr;
   }
 }
+.gate {
+  margin: 0;
+  padding: .25rem .8rem .6rem;
+  font-size: .82rem;
+  line-height: 1.35;
+  list-style: none;
+}
+.gate li {
+  display: flex;
+  gap: .5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: .18rem 0;
+  border-top: 1px solid #2c4653;
+}
+.gate li.out {
+  color: #9fb0b9;
+}
+.gate button {
+  font-size: .75rem;
+  padding: .1rem .35rem;
+}
+.shot {
+  position: relative;
+}
+.shot #marks {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  pointer-events: none;
+}
