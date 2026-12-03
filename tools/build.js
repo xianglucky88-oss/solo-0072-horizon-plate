@@ -9,7 +9,9 @@ async function syntax(directory) {
     else if(entry.name.endsWith('.js')) execFileSync(process.execPath,['--check',path],{stdio:'inherit'});
   }
 }
-for(const directory of ['projection','web','server'])await syntax(directory);
+for(const directory of ['projection','roam','web','server'])await syntax(directory);
+for(const file of ['tools/roam-check.js','tools/preview-check.js'])
+  execFileSync(process.execPath,['--check',file],{stdio:'inherit'});
 await mkdir('dist',{recursive:true});
 for(const asset of assets)await cp(asset,`dist/${asset}`,{recursive:true});
 console.log('已构建 dist/');
