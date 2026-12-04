@@ -2,25 +2,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>穹顶取景台</title>
+<title>穹顶取景台 · 扫描档案曝光判定</title>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <main>
 <header>
-<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例</button></header>
+<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例档案</button></header>
 <section>
-<h2>全景源图</h2>
+<h2>全景源图（已知网格，可跨零经线）</h2>
 <div class="source">
 <canvas id="source" aria-label="全景源图"></canvas>
+<canvas id="archive-overlay" aria-hidden="true"></canvas>
 <canvas id="overlay" aria-label="标记地平线"></canvas></div>
-<footer>在源图上点两处地平线完成标定。<button id="reset">清除标记</button></footer></section>
+<footer>在源图上点两处地平线完成标定（不影响档案判定）。<button id="reset">清除标记</button><span id="source-hint" class="hint"></span></footer></section>
 <div class="views">
 <figure>
-<canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>
+<div class="canvas-stack">
+<canvas id="output" aria-label="已批准透视切图"></canvas>
+<canvas id="output-overlay" aria-hidden="true"></canvas>
+</div>
+<figcaption id="probe" role="status">点击已批准成片像素进行点查。</figcaption></figure>
 <form id="settings">
-<h2>透视取景</h2><label>方位（度） <input name="yaw" type="number" value="18" min="-360" max="360" step=".1" required></label><label>俯仰（度） <input name="pitch" type="number" value="0" min="-89" max="89" step=".1" required></label><label>横向视角（度） <input name="fov" type="number" value="84" min="25" max="120" required></label><label>输出宽 × 高 <span><input name="width" type="number" value="640" min="32" max="1000" required> × <input name="height" type="number" value="360" min="32" max="1000" required></span></label><label>纹素采样 <select id="sampling"><option value="bilinear">线性</option><option value="nearest">最近点</option></select></label><button type="submit">更新切图</button><p id="status" role="status"></p></form></div>
-<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div></main>
+<h2>透视取景（生成待批准工作稿）</h2><label>方位（度） <input name="yaw" type="number" value="18" min="-360" max="360" step=".1" required></label><label>俯仰（度） <input name="pitch" type="number" value="0" min="-89" max="89" step=".1" required></label><label>横向视角（度） <input name="fov" type="number" value="84" min="25" max="120" required></label><label>输出宽 × 高 <span><input name="width" type="number" value="640" min="32" max="1000" required> × <input name="height" type="number" value="360" min="32" max="1000" required></span></label><label>纹素采样 <select id="sampling"><option value="bilinear">线性（平滑取色）</option><option value="nearest">最近点</option></select></label><button type="submit">生成工作稿</button><p id="status" role="status"></p></form></div>
+
+<section id="archive" class="archive-section">
+<h2>扫描档案解释 · 共同曝光成片与点查</h2>
+<div id="archive-banner" class="archive-banner" role="status"></div>
+<div class="archive-grid">
+<div class="archive-col">
+<h3>馆方编号纹素区（正式确认证据）</h3>
+<form id="region-form" class="region-form">
+<label>编号 <input name="rid" type="text" placeholder="如 R-03" maxlength="24"></label>
+<label>结论 <select name="status"><option value="exposed">确认曝光</option><option value="missing">确认缺拍</option></select></label>
+<label>列范围 <span><input name="c0" type="number" value="0" min="0" required> – <input name="c1" type="number" value="0" min="0" required></span></label>
+<label>行范围 <span><input name="r0" type="number" value="0" min="0" required> – <input name="r1" type="number" value="0" min="0" required></span></label>
+<label class="inline"><input name="wrap" type="checkbox"> 跨零经线（接缝）</label>
+<button type="submit">提交编号区</button>
+</form>
+<ul id="evidence-list" class="evidence-list"></ul>
+<div class="archive-tools">
+<button id="contradiction-demo" type="button">演示：新增矛盾确认 R-99</button>
+<button id="contradiction-undo" type="button" hidden>撤销矛盾确认</button>
+</div>
+<h3>档案版本 / 扫描带 / 停扫记录</h3>
+<div id="archive-tree" class="archive-tree"></div>
+<label class="inline toggle"><input id="class-toggle" type="checkbox" checked> 成片阻挡分类着色</label>
+<div id="class-legend" class="class-legend">
+<span><i style="background:#d9d9d9"></i>实拍透明</span>
+<span><i style="background:#e06c5a"></i>确认缺拍</span>
+<span><i style="background:#f2b544"></i>解释分歧</span>
+<span><i style="background:#c084fc"></i>已曝光但不能借色</span>
+<span><i style="background:#8a4b3f"></i>一致缺拍待核证</span>
+<span><i style="background:#ff3b30"></i>证据矛盾</span>
+</div>
+<label class="inline toggle"><input id="edge-toggle" type="checkbox" checked> 源图标注编号区、档案边与核对点</label>
+</div>
+<div class="archive-col">
+<div id="approval-bar" class="approval-bar"></div>
+<h3>点查 · 同一落点的判定依据</h3>
+<div class="probe-buttons">
+<button id="probe-a" type="button">核对点 A · 跨接缝相邻贡献分歧</button>
+<button id="probe-b" type="button">核对点 B · 两侧实拍但禁跨停扫边</button>
+<button id="probe-shot" type="button">核对点 C · 实拍透明</button>
+<button id="probe-miss" type="button">核对点 D · 确认缺拍</button>
+</div>
+<div id="pointcheck" class="pointcheck"><p class="hint">点击上方核对点，或点击已批准成片中的任意像素。点查中的临时排除与试新增不会改动已批准预览和 PNG。</p></div>
+<h3>待批准工作稿</h3>
+<canvas id="draft" class="draft-canvas" aria-label="待批准工作稿"></canvas>
+<p class="hint" id="draft-hint">修改取景或正式证据后在此预览；只有点击「批准成片」才会更新上方成片与下载 PNG。</p>
+<button id="seam-preset" type="button" class="seam-preset">对准跨接缝核对带（零经线 · 纬度 24.75°）</button>
+</div>
+</div>
+</section>
+
+<div class="deliver"><button id="png">下载已批准 PNG</button><button id="record">下载视角与档案记录 JSON</button><span id="deliver-note" class="hint">导出对象始终是最近一次正式批准的成片。</span></div></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

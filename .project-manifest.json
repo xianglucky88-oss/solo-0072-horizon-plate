@@ -93,6 +93,84 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "projection/archive/geometry.js",
+      "path": "projection/archive/geometry.js",
+      "symbols": [
+        "bilinearFootprint",
+        "regionTexels",
+        "regionContains"
+      ]
+    },
+    {
+      "id": "projection/archive/model.js",
+      "path": "projection/archive/model.js",
+      "symbols": [
+        "createArchive",
+        "enumerateInterpretations",
+        "resolveInterpretations",
+        "contradictionReport"
+      ]
+    },
+    {
+      "id": "projection/archive/decision.js",
+      "path": "projection/archive/decision.js",
+      "symbols": [
+        "evaluatePoint",
+        "evaluateWithResolution",
+        "canColorNormally",
+        "STATUS"
+      ]
+    },
+    {
+      "id": "projection/archive/plate.js",
+      "path": "projection/archive/plate.js",
+      "symbols": [
+        "renderGatedPlate",
+        "resolutionSummary",
+        "CLASS_CODE"
+      ]
+    },
+    {
+      "id": "projection/archive/approval.js",
+      "path": "projection/archive/approval.js",
+      "symbols": [
+        "createApprovalLedger",
+        "resolutionFingerprint"
+      ]
+    },
+    {
+      "id": "projection/archive/demo-archive.js",
+      "path": "projection/archive/demo-archive.js",
+      "symbols": [
+        "createDemoArchive",
+        "createDemoEvidence",
+        "createArchiveSource",
+        "DEMO_PROBES"
+      ]
+    },
+    {
+      "id": "web/archive-studio.js",
+      "path": "web/archive-studio.js",
+      "symbols": [
+        "ArchiveStudio"
+      ]
+    },
+    {
+      "id": "web/archive-panel.js",
+      "path": "web/archive-panel.js",
+      "symbols": [
+        "renderArchivePanels"
+      ]
+    },
+    {
+      "id": "web/archive-overlay.js",
+      "path": "web/archive-overlay.js",
+      "symbols": [
+        "drawSourceArchiveOverlay",
+        "drawOutputClassOverlay"
+      ]
     }
   ],
   "workflows": [
@@ -190,6 +268,31 @@
         "projection/level.js",
         "projection/plan.js",
         "projection/export-plan.js"
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "扫描档案解释与共同曝光成片",
+      "entry": "浏览器中的「扫描档案解释 · 纹素曝光判定」面板与点查卡片",
+      "success": "枚举相容整轮解释，成片只采用共同曝光纹素，四类透明原因可区分，点查给出纹素/边/阻挡记录与可取色解释",
+      "failure": "无相容解释时报告矛盾证据并回退上次批准成片，全幅旧图仍可环绕取样",
+      "verification": "node tools/archive-check.js",
+      "steps": [
+        "projection/archive/model.js (resolveInterpretations)",
+        "projection/archive/decision.js (evaluatePoint)",
+        "projection/archive/plate.js (renderGatedPlate)",
+        "web/archive-studio.js (ArchiveStudio)"
+      ],
+      "module_ids": [
+        "projection/archive/geometry.js",
+        "projection/archive/model.js",
+        "projection/archive/decision.js",
+        "projection/archive/plate.js",
+        "projection/archive/approval.js",
+        "projection/archive/demo-archive.js",
+        "web/archive-studio.js",
+        "web/archive-panel.js",
+        "web/archive-overlay.js"
       ]
     }
   ],

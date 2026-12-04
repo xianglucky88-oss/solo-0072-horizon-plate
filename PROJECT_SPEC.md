@@ -13,5 +13,7 @@
 | 对连续纹素采样 | 经度周期索引后以透明度参与插值 | 把接缝钳住会丢掉另一侧纹素 | `node tools/preview-check.js seam` |
 | 找出目标像素来源 | 用和实际成像一致的射线推算源行列与角度 | 不使用取景基准会得到错误坐标 | `node tools/preview-check.js probe` |
 | 冻结取景记录 | 输出当次画幅、标定点与采样方案 | 缺少任一取景条件会丢失复算依据 | `node tools/preview-check.js export` |
+| 档案解释与共同曝光成片 | 枚举版本×停扫记录整轮解释，按编号确认区求相容集，输出共识曝光与四类透明判定 | 无相容解释时指出矛盾并回退上次批准成片 | `node tools/archive-check.js` |
+| 点查与试验排除 | 标出参与纹素/越过边/阻挡记录，搜索可照常取色解释，临时排除单记录看结论变化 | 试验不得改动已批准预览与 PNG，重新批准须经正式确认 | `node tools/pointcheck.js A` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部操作（含档案 13 项）。数据合同和显示限制见 `README.md`。

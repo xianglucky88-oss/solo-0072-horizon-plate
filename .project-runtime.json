@@ -32,6 +32,14 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "archive",
+      "command": "node tools/archive-check.js"
+    },
+    {
+      "workflow_id": "pointcheck",
+      "command": "node tools/pointcheck.js A"
     }
   ]
 }
