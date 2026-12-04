@@ -103,6 +103,33 @@ button: disabled {
 .deliver {
   margin: .65rem 0;
 }
+.migration {
+  background: #1b303e;
+  border: 1px solid #54717d;
+  padding: 1rem;
+}
+.migration .row {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.migration .hint {
+  color: #b8c7cf;
+  font-size: .9rem;
+}
+.migration .results .order {
+  padding: .35rem .5rem;
+  margin: .3rem 0;
+  background: #223843;
+  border-left: 4px solid #688898;
+}
+.migration .order.resolved { border-left-color: #7fd49a; }
+.migration .order.ambiguous { border-left-color: #ffd071; }
+.migration .order.undetermined { border-left-color: #e07a7a; }
+.migration .probe-row { margin-top: .75rem; }
+.migration .probe-out { min-height: 1.4rem; color: #ffd071; }
+.migration input[type=number] { width: 7ch; }
 @media(max-width:720px) {
   main {
     padding: .8rem;

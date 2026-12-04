@@ -11,8 +11,10 @@ import {fraction} from './pointer.js';
 import {draw} from './output.js';
 import {deliver} from './download.js';
 import {calibration} from './calibration.js';
+import {migrationPanel} from './migration.js';
 const $=id=>document.getElementById(id);
 let source,mark,plan,load=0;
+const migrator=migrationPanel({getSource:()=>source});
 function refresh(){overlay($('overlay'),mark.points,mark.up);}
 function dirty(){ $('png').disabled=$('record').disabled=true; $('probe').textContent=''; }
 function render(){
@@ -44,4 +46,53 @@ $('output').onclick=e=>{
 };
 $('png').onclick=()=>$('output').toBlob(blob=>{if(blob)deliver(blob,'horizon-view.png');});
 $('record').onclick=()=>deliver(new Blob([exportPlan(plan,source)],{type:'application/json'}),'horizon-view.json');
+
+// 馆方新基准迁移
+$('migration-records').onchange=async e=>{
+  try{
+    const info=await migrator.loadRecords(e.target.files[0]);
+    $('migration-results').textContent=`已载入 ${info.datumCount} 个候选基准、${info.orderCount} 张旧单。`;
+  }catch(error){$('migration-results').textContent=error.message;}
+};
+$('migration-run').onclick=()=>{
+  try{
+    const rows=migrator.run();
+    $('migration-save').disabled=false;
+    $('migration-results').innerHTML=rows.map(r=>{
+      const detail=r.status==='resolved'
+        ?`基准 ${r.datumId}${r.equivalentIds&&r.equivalentIds.length>1?`（等价：${r.equivalentIds.join('、')}）`:''}，普通地标 ${r.ordinaryHits??0}/${r.ordinaryTotal??0}`
+        :r.status==='ambiguous'
+          ?`分歧基准 ${r.datumIds.join('、')}；可补查角落地标后重跑`
+          :`未确定，保留原件${r.reason?`：${r.reason}`:''}`;
+      return `<div class="order ${r.status}"><b>${r.orderId}</b> · ${r.status} · ${detail}</div>`;
+    }).join('');
+  }catch(error){$('migration-results').textContent=error.message;}
+};
+$('migration-save').onclick=async()=>{
+  try{await migrator.save();}catch(error){$('migration-results').textContent=error.message;}
+};
+$('migration-probe').onclick=()=>{
+  try{
+    const out=migrator.probe($('migration-order').value.trim(),
+      Number($('migration-x').value),Number($('migration-y').value));
+    $('migration-probe-out').textContent=
+      `新基准方位 ${out.azimuth.toFixed(3)}° · 俯仰 ${out.elevation.toFixed(3)}° · 源列 ${out.source?.column} · 源行 ${out.source?.row}`;
+  }catch(error){$('migration-probe-out').textContent=error.message;}
+};
+$('migration-recut').onclick=()=>{
+  try{
+    const {image,newReadings}=migrator.recut($('migration-order').value.trim());
+    draw($('output'),image);
+    $('migration-probe-out').textContent=
+      `已按冻结相机复切；新基准读数 yaw ${newReadings.yaw.toFixed(2)}° pitch ${newReadings.pitch.toFixed(2)}° roll ${newReadings.roll.toFixed(2)}°（旧控件可能无法表达）。`;
+  }catch(error){$('migration-probe-out').textContent=error.message;}
+};
+$('migration-reopen').onchange=async e=>{
+  try{
+    const rows=await migrator.reopen(e.target.files[0]);
+    $('migration-results').innerHTML=rows.map(r=>
+      `<div class="order ${r.status}"><b>${r.orderId}</b> · ${r.status}</div>`).join('');
+    $('migration-save').disabled=false;
+  }catch(error){$('migration-results').textContent=error.message;}
+};
 replace(demo(),demoAnchors);

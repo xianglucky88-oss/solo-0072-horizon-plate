@@ -20,7 +20,26 @@
 <canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>
 <form id="settings">
 <h2>透视取景</h2><label>方位（度） <input name="yaw" type="number" value="18" min="-360" max="360" step=".1" required></label><label>俯仰（度） <input name="pitch" type="number" value="0" min="-89" max="89" step=".1" required></label><label>横向视角（度） <input name="fov" type="number" value="84" min="25" max="120" required></label><label>输出宽 × 高 <span><input name="width" type="number" value="640" min="32" max="1000" required> × <input name="height" type="number" value="360" min="32" max="1000" required></span></label><label>纹素采样 <select id="sampling"><option value="bilinear">线性</option><option value="nearest">最近点</option></select></label><button type="submit">更新切图</button><p id="status" role="status"></p></form></div>
-<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div></main>
+<div class="deliver"><button id="png">下载切图 PNG</button><button id="record">下载视角记录</button></div>
+<section class="migration">
+<h2>馆方新基准迁移</h2>
+<p class="hint">导入馆方记录 JSON（含新基准、候选旧基准、校平批/制作时段与地标）。确认地标必须吻合，普通地标可误标；未确定的单继续保留原件。</p>
+<div class="row">
+<label>馆方记录 <input type="file" id="migration-records" accept="application/json,.json"></label>
+<button id="migration-run">求解迁移</button>
+<button id="migration-save" disabled>保存整批</button>
+<label class="reopen">无旧档案重开 <input type="file" id="migration-reopen" accept="application/json,.json"></label>
+</div>
+<div id="migration-results" role="status" class="results"></div>
+<div class="row probe-row">
+<label>按新基准点查（单 ID） <input id="migration-order" placeholder="sheet-2"></label>
+<label>x <input id="migration-x" type="number" value="70" min="0"></label>
+<label>y <input id="migration-y" type="number" value="35" min="0"></label>
+<button id="migration-probe">点查方位</button>
+<button id="migration-recut">复切该单</button>
+</div>
+<p id="migration-probe-out" role="status" class="probe-out"></p>
+</section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

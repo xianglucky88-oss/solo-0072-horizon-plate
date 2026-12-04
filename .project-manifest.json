@@ -93,6 +93,77 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "migration/datum.js",
+      "path": "migration/datum.js",
+      "symbols": [
+        "datumFromZero",
+        "datumFromAnchor",
+        "conventionZero",
+        "toDatum",
+        "fromDatum",
+        "restoreDatum",
+        "rebaseCoords"
+      ]
+    },
+    {
+      "id": "migration/frozen.js",
+      "path": "migration/frozen.js",
+      "symbols": [
+        "freezeCamera",
+        "frozenRay",
+        "basisFromCenter",
+        "readingsInDatum"
+      ]
+    },
+    {
+      "id": "migration/landmark.js",
+      "path": "migration/landmark.js",
+      "symbols": [
+        "normalizeLandmark",
+        "predictSourceUV",
+        "predictOutputPixel",
+        "evaluateLandmark",
+        "evaluateAll"
+      ]
+    },
+    {
+      "id": "migration/solve.js",
+      "path": "migration/solve.js",
+      "symbols": [
+        "fitOrder",
+        "solveMigration"
+      ]
+    },
+    {
+      "id": "migration/migrate.js",
+      "path": "migration/migrate.js",
+      "symbols": [
+        "reprojectFrozen",
+        "migrateBatch",
+        "identicalPixels",
+        "maxPixelDelta"
+      ]
+    },
+    {
+      "id": "migration/query.js",
+      "path": "migration/query.js",
+      "symbols": [
+        "probeOutputPixel",
+        "locateByAzimuth",
+        "sourceUVFromAzimuth"
+      ]
+    },
+    {
+      "id": "migration/archive.js",
+      "path": "migration/archive.js",
+      "symbols": [
+        "fingerprint",
+        "saveBatch",
+        "openBatch",
+        "assertSourceMatches"
+      ]
     }
   ],
   "workflows": [
@@ -190,6 +261,32 @@
         "projection/level.js",
         "projection/plan.js",
         "projection/export-plan.js"
+      ]
+    },
+    {
+      "id": "migration",
+      "name": "迁移到馆方新基准",
+      "entry": "浏览器中的「馆方新基准迁移」流程",
+      "success": "按校平批与制作时段联合解释旧单，冻结真实相机并保存可离线重开的整批",
+      "failure": "确认地标不吻合的单未确定并保留原件；同尺寸不同源图拒绝复切",
+      "verification": "node tools/migration-check.js",
+      "steps": [
+        "migration/datum.js (datumFromZero)",
+        "migration/landmark.js (evaluateAll)",
+        "migration/solve.js (solveMigration)",
+        "migration/frozen.js (freezeCamera)",
+        "migration/migrate.js (reprojectFrozen)",
+        "migration/query.js (probeOutputPixel)",
+        "migration/archive.js (saveBatch)"
+      ],
+      "module_ids": [
+        "migration/datum.js",
+        "migration/frozen.js",
+        "migration/landmark.js",
+        "migration/solve.js",
+        "migration/migrate.js",
+        "migration/query.js",
+        "migration/archive.js"
       ]
     }
   ],
