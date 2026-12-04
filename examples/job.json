@@ -1,0 +1,81 @@
+{
+  "source": {
+    "path": "/workspace/examples/panorama.png"
+  },
+  "anchors": null,
+  "sampling": "bilinear",
+  "margin": {
+    "top": 6,
+    "right": 6,
+    "bottom": 6,
+    "left": 6
+  },
+  "minProjectionPx": 24,
+  "subdivisions": 64,
+  "budget": 4,
+  "exhibits": [
+    {
+      "id": "E1",
+      "lon0": 340,
+      "lon1": 20,
+      "lat0": -12,
+      "lat1": 12
+    },
+    {
+      "id": "E2",
+      "lon0": 60,
+      "lon1": 100,
+      "lat0": -8,
+      "lat1": 8
+    },
+    {
+      "id": "E3",
+      "lon0": 200,
+      "lon1": 240,
+      "lat0": -30,
+      "lat1": 30
+    }
+  ],
+  "cameras": [
+    {
+      "id": "C1",
+      "yaw": 0,
+      "pitch": 0,
+      "fov": 90,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": "C2",
+      "yaw": 80,
+      "pitch": 0,
+      "fov": 80,
+      "width": 400,
+      "height": 180
+    },
+    {
+      "id": "C3",
+      "yaw": 220,
+      "pitch": 0,
+      "fov": 100,
+      "width": 260,
+      "height": 300
+    },
+    {
+      "id": "C4",
+      "yaw": 222,
+      "pitch": 28,
+      "fov": 70,
+      "width": 260,
+      "height": 300
+    },
+    {
+      "id": "C5",
+      "yaw": 180,
+      "pitch": 0,
+      "fov": 60,
+      "width": 200,
+      "height": 200
+    }
+  ]
+}
