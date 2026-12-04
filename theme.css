@@ -103,6 +103,53 @@ button: disabled {
 .deliver {
   margin: .65rem 0;
 }
+#cube-panel {
+  background: #1b303e;
+  border: 1px solid #54717d;
+  padding: .6rem 1rem 1rem;
+}
+#cube-panel p {
+  color: #b8c7cf;
+  margin: .4rem 0;
+}
+.faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: .4rem .8rem;
+  margin: .5rem 0;
+}
+.faces label {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.faces input[type=file] {
+  max-width: 100%;
+}
+#cube-panel > label {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  margin: .3rem 0;
+}
+.clues select {
+  margin: .15rem;
+}
+#clue-list {
+  margin: .4rem 0;
+  padding-left: 1.2rem;
+}
+#clue-list li {
+  margin: .2rem 0;
+}
+#cube-status {
+  min-height: 1.2rem;
+}
+#cube-net {
+  border: 1px solid #54717d;
+  background: #223843;
+  max-width: 1000px;
+}
 @media(max-width:720px) {
   main {
     padding: .8rem;

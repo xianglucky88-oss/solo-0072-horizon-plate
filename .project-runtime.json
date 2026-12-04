@@ -32,6 +32,22 @@
     {
       "workflow_id": "export",
       "command": "node tools/preview-check.js export"
+    },
+    {
+      "workflow_id": "cube-orient",
+      "command": "node tools/preview-check.js cube-orient"
+    },
+    {
+      "workflow_id": "cube-seam",
+      "command": "node tools/preview-check.js cube-seam"
+    },
+    {
+      "workflow_id": "cube-probe",
+      "command": "node tools/preview-check.js cube-probe"
+    },
+    {
+      "workflow_id": "cube-export",
+      "command": "node tools/preview-check.js cube-export"
     }
   ]
 }

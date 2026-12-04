@@ -8,13 +8,44 @@
 <body>
 <main>
 <header>
-<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例</button></header>
-<section>
+<h1>穹顶取景台</h1><label>导入全景 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button id="demo">恢复示例</button><button id="cube-demo">立方体示例</button></header>
+<section id="cube-panel">
+<h2>六面环境贴图</h2>
+<p>六张同尺寸方形 PNG，按站在立方体中心看到的前后左右上下分别选择。左面靠前的边接正面左边，顶面靠前的边接正面上边。</p>
+<div class="faces">
+<label>前面 <input type="file" id="face-front" accept="image/png"></label>
+<label>后面 <input type="file" id="face-back" accept="image/png"></label>
+<label>左面 <input type="file" id="face-left" accept="image/png"></label>
+<label>右面 <input type="file" id="face-right" accept="image/png"></label>
+<label>上面 <input type="file" id="face-up" accept="image/png"></label>
+<label>下面 <input type="file" id="face-down" accept="image/png"></label></div>
+<label>前面朝上方向 <select id="front-up"><option value="top">上边缘</option><option value="right">右边缘</option><option value="bottom">下边缘</option><option value="left">左边缘</option></select></label>
+<div class="faces" id="face-orient">
+<label>后面朝向 <select data-face="back"><option value="">由线索推断</option><option value="top">上边缘朝上</option><option value="right">右边缘朝上</option><option value="bottom">下边缘朝上</option><option value="left">左边缘朝上</option></select></label>
+<label>左面朝向 <select data-face="left"><option value="">由线索推断</option><option value="top">上边缘朝上</option><option value="right">右边缘朝上</option><option value="bottom">下边缘朝上</option><option value="left">左边缘朝上</option></select></label>
+<label>右面朝向 <select data-face="right"><option value="">由线索推断</option><option value="top">上边缘朝上</option><option value="right">右边缘朝上</option><option value="bottom">下边缘朝上</option><option value="left">左边缘朝上</option></select></label>
+<label>上面朝向 <select data-face="up"><option value="">由线索推断</option><option value="top">上边缘朝前</option><option value="right">右边缘朝前</option><option value="bottom">下边缘朝前</option><option value="left">左边缘朝前</option></select></label>
+<label>下面朝向 <select data-face="down"><option value="">由线索推断</option><option value="top">上边缘朝前</option><option value="right">右边缘朝前</option><option value="bottom">下边缘朝前</option><option value="left">左边缘朝前</option></select></label></div>
+<div class="clues">
+<p>相接线索：两条应当相接的原图边及其端点顺序。边的首端指上、下边的左端和左、右边的上端。</p>
+<div>
+面 <select id="clue-a-face"></select> 边 <select id="clue-a-edge"></select>
+与 面 <select id="clue-b-face"></select> 边 <select id="clue-b-edge"></select>
+端点 <select id="clue-order"><option value="same">同序（首端接首端）</option><option value="reversed">反序（首端接尾端）</option></select>
+<button id="clue-add" type="button">添加线索</button></div>
+<ul id="clue-list"></ul></div>
+<button id="cube-apply" type="button">应用六面图</button>
+<p id="cube-status" role="status"></p></section>
+<section id="pano-section">
 <h2>全景源图</h2>
 <div class="source">
 <canvas id="source" aria-label="全景源图"></canvas>
 <canvas id="overlay" aria-label="标记地平线"></canvas></div>
 <footer>在源图上点两处地平线完成标定。<button id="reset">清除标记</button></footer></section>
+<section id="cube-section" hidden>
+<h2>六面展开预览</h2>
+<canvas id="cube-net" aria-label="六面展开预览"></canvas>
+<footer>按最终采用的朝向转回规范方向的十字布局。</footer></section>
 <div class="views">
 <figure>
 <canvas id="output" aria-label="透视切图"></canvas><figcaption id="probe" role="status"></figcaption></figure>

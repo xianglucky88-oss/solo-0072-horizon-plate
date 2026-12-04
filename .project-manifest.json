@@ -93,6 +93,55 @@
       "symbols": [
         "exportPlan"
       ]
+    },
+    {
+      "id": "projection/cube-faces.js",
+      "path": "projection/cube-faces.js",
+      "symbols": [
+        "FACES",
+        "FRAMES",
+        "rotateFrame",
+        "edgeLocation",
+        "edgeDirection",
+        "faceOf"
+      ]
+    },
+    {
+      "id": "projection/cube-orient.js",
+      "path": "projection/cube-orient.js",
+      "symbols": [
+        "solveOrientations"
+      ]
+    },
+    {
+      "id": "projection/cube-raster.js",
+      "path": "projection/cube-raster.js",
+      "symbols": [
+        "cubeRaster"
+      ]
+    },
+    {
+      "id": "projection/cube-sample.js",
+      "path": "projection/cube-sample.js",
+      "symbols": [
+        "cubeLocate",
+        "cubeNearest",
+        "cubeBilinear"
+      ]
+    },
+    {
+      "id": "projection/cube-demo.js",
+      "path": "projection/cube-demo.js",
+      "symbols": [
+        "cubeDemo"
+      ]
+    },
+    {
+      "id": "projection/digest.js",
+      "path": "projection/digest.js",
+      "symbols": [
+        "digest"
+      ]
     }
   ],
   "workflows": [
@@ -189,6 +238,76 @@
         "projection/camera.js",
         "projection/level.js",
         "projection/plan.js",
+        "projection/export-plan.js"
+      ]
+    },
+    {
+      "id": "cube-orient",
+      "name": "确定六面朝向",
+      "entry": "浏览器中的「确定六面朝向」流程",
+      "success": "由前面朝上方向、显式指定与相接线索解出唯一朝向",
+      "failure": "镜像关系、矛盾线索、多个可能朝向都需补正",
+      "verification": "node tools/preview-check.js cube-orient",
+      "steps": [
+        "projection/cube-faces.js (FRAMES)",
+        "projection/cube-faces.js (rotateFrame)",
+        "projection/cube-orient.js (solveOrientations)"
+      ],
+      "module_ids": [
+        "projection/cube-faces.js",
+        "projection/cube-orient.js"
+      ]
+    },
+    {
+      "id": "cube-seam",
+      "name": "对六面连续采样",
+      "entry": "浏览器中的「对六面连续采样」流程",
+      "success": "跨面时连续使用相邻面纹素参与插值",
+      "failure": "公共边角按前后左右上下选面，角上结果确定",
+      "verification": "node tools/preview-check.js cube-seam",
+      "steps": [
+        "projection/cube-faces.js (faceOf)",
+        "projection/cube-sample.js (cubeNearest)",
+        "projection/cube-sample.js (cubeBilinear)"
+      ],
+      "module_ids": [
+        "projection/cube-faces.js",
+        "projection/cube-sample.js"
+      ]
+    },
+    {
+      "id": "cube-probe",
+      "name": "找出六面像素来源",
+      "entry": "浏览器中的「找出六面像素来源」流程",
+      "success": "指出取色来自哪张未旋转原图及其原像素坐标",
+      "failure": "视线落在公共边或角上时按固定顺序选面",
+      "verification": "node tools/preview-check.js cube-probe",
+      "steps": [
+        "projection/describe.js (describe)",
+        "projection/view-ray.js (viewRay)",
+        "projection/cube-sample.js (cubeLocate)"
+      ],
+      "module_ids": [
+        "projection/describe.js",
+        "projection/view-ray.js",
+        "projection/cube-sample.js"
+      ]
+    },
+    {
+      "id": "cube-export",
+      "name": "冻结六面取景记录",
+      "entry": "浏览器中的「冻结六面取景记录」流程",
+      "success": "记录区分源图类型与各面最终采用的朝向",
+      "failure": "缺少任一面的朝向会丢失复算依据",
+      "verification": "node tools/preview-check.js cube-export",
+      "steps": [
+        "projection/cube-raster.js (cubeRaster)",
+        "projection/digest.js (digest)",
+        "projection/export-plan.js (exportPlan)"
+      ],
+      "module_ids": [
+        "projection/cube-raster.js",
+        "projection/digest.js",
         "projection/export-plan.js"
       ]
     }
