@@ -1,0 +1,18 @@
+{
+  "wall": {
+    "panels": [
+      {"id": "L", "x": 0, "y": 0, "width": 8, "height": 8,
+       "tiers": [{"name": "native", "scale": 1}, {"name": "half", "scale": 2}],
+       "preference": 0},
+      {"id": "R", "x": 8, "y": 0, "width": 8, "height": 8,
+       "tiers": [{"name": "native", "scale": 1}, {"name": "half", "scale": 2}],
+       "preference": 1}
+    ],
+    "seam_tolerance": 0
+  },
+  "source": {"kind": "dome", "width": 16, "height": 8, "seam_x": 8, "tile": 0.5},
+  "pixel_quota": 256,
+  "integral_tolerance": 2,
+  "color_mode": "premultiplied",
+  "key_regions": [[6, 0, 10, 8]]
+}

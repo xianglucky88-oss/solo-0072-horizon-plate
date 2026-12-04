@@ -1,0 +1,15 @@
+{
+  "wall": {
+    "panels": [
+      {"id": "L", "x": 0, "y": 0, "width": 8, "height": 8,
+       "tiers": [{"name": "native", "scale": 1}, {"name": "half", "scale": 2}]},
+      {"id": "R", "x": 8, "y": 0, "width": 8, "height": 8,
+       "tiers": [{"name": "native", "scale": 1}, {"name": "half", "scale": 2}]}
+    ],
+    "seam_tolerance": 0
+  },
+  "source": {"kind": "trap", "seam_x": 8},
+  "pixel_quota": 32,
+  "integral_tolerance": 2,
+  "color_mode": "premultiplied"
+}
